@@ -12,7 +12,7 @@ spec:
     helm:
       releaseName: kube-prometheus-stack
       valueFiles:
-      - $repository/deployments/stack/applications/prometheus_answers.yml
+      - $repository/deployments/stack/applications/prometheus_values.yml
   - repoURL: 'https://github.com/dustinmhorvath/k8s_workspace.git'
     targetRevision: main
     ref: repository
