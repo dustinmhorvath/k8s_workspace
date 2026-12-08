@@ -1,0 +1,72 @@
+# kube-prometheus-stack values
+# Namespace: monitoring
+
+# --------------------------------------------------
+# Prometheus
+# --------------------------------------------------
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    retentionSize: "16GB"
+
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: csi-rbd-sc
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 20Gi
+
+# --------------------------------------------------
+# Grafana
+# --------------------------------------------------
+grafana:
+  enabled: true
+
+  persistence:
+    enabled: true
+    type: pvc
+    storageClassName: csi-rbd-sc
+    accessModes:
+      - ReadWriteOnce
+    size: 5Gi
+
+  ingress:
+    enabled: false
+  defaultDashboardsEnabled: true
+
+# --------------------------------------------------
+# Alertmanager
+# --------------------------------------------------
+alertmanager:
+  enabled: true
+
+  alertmanagerSpec:
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: csi-rbd-sc
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 2Gi
+
+# --------------------------------------------------
+# Other components
+# --------------------------------------------------
+nodeExporter:
+  enabled: true
+
+kubeStateMetrics:
+  enabled: true
+
+# --------------------------------------------------
+# Default dashboards and rules
+# --------------------------------------------------
+defaultRules:
+  create: true
+
+
