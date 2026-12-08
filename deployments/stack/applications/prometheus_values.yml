@@ -9,6 +9,8 @@ prometheus:
     retention: 15d
     retentionSize: "16GB"
 
+    serviceMonitorSelfMonitor: true
+
     storageSpec:
       volumeClaimTemplate:
         spec:
@@ -25,6 +27,17 @@ prometheus:
 grafana:
   enabled: true
 
+  ingress:
+    enabled: true
+    hosts:
+      - grafana.perihelion.host
+    path: /
+    pathType: Prefix
+    annotations:
+      kubernetes.io/ingress.class: nginx
+      cert-manager.io/cluster-issuer: "letsencrypt-prod"
+      argocd.argoproj.io/tracking-enabled: "false"
+
   persistence:
     enabled: true
     type: pvc
@@ -33,8 +46,6 @@ grafana:
       - ReadWriteOnce
     size: 5Gi
 
-  ingress:
-    enabled: false
   defaultDashboardsEnabled: true
 
 # --------------------------------------------------
