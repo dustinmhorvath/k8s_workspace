@@ -30,7 +30,11 @@ grafana:
   ingress:
     enabled: true
     hosts:
-      - monitoring.perihelion.host
+      - monitor.perihelion.host
+    tls:
+      - secretName: monitor-perihelion-host
+        hosts:
+          - monitor.perihelion.host
     path: /
     pathType: Prefix
     annotations:
